@@ -1,0 +1,74 @@
+# concrete-ml-modules
+
+콘크리트 압축강도 예측 모델(RandomForest / GradientBoosting 튜닝)을 학습하고,
+Gradio 앱으로 CSV 업로드 → 예측 결과를 확인할 수 있는 프로젝트입니다.
+
+- `concrete_regression_rf_gb_tuning_only.ipynb` : 데이터 전처리 + 모델 튜닝 노트북
+- `train_model.py` : 노트북 로직을 재현해 `models/best_concrete_rf_gb_model.pkl` 을 생성
+- `ml_predict.py` : 파생변수 생성 및 예측 로직 모듈
+- `main.py` : Gradio 앱 (CSV 업로드 → 예측 결과 표시)
+
+## 요구 사항
+
+- Python **3.12** (버전 고정, `.python-version` 참고)
+- [uv](https://docs.astral.sh/uv/) 패키지 매니저
+
+## 가상환경 설치 (uv)
+
+### macOS
+
+```bash
+# 1. uv 설치 (이미 설치되어 있다면 생략)
+curl -LsSf https://astral.sh/uv/install.sh | sh
+
+# 2. 프로젝트 폴더로 이동
+cd concrete_ml_modules
+
+# 3. Python 3.12 설치 및 버전 고정
+uv python install 3.12
+uv python pin 3.12
+
+# 4. 가상환경 생성 및 의존성 설치 (scikit-learn, pandas, numpy, gradio)
+uv sync
+
+# 5. 가상환경 활성화 (선택 사항, uv run 사용 시 불필요)
+source .venv/bin/activate
+```
+
+### Windows (PowerShell)
+
+```powershell
+# 1. uv 설치 (이미 설치되어 있다면 생략)
+irm https://astral.sh/uv/install.ps1 | iex
+
+# 2. 프로젝트 폴더로 이동
+cd concrete_ml_modules
+
+# 3. Python 3.12 설치 및 버전 고정
+uv python install 3.12
+uv python pin 3.12
+
+# 4. 가상환경 생성 및 의존성 설치 (scikit-learn, pandas, numpy, gradio)
+uv sync
+
+# 5. 가상환경 활성화 (선택 사항, uv run 사용 시 불필요)
+.venv\Scripts\Activate.ps1
+```
+
+`uv sync`는 `pyproject.toml` / `uv.lock`에 정의된 `scikit-learn`, `pandas`, `numpy`, `gradio` 등 모든 의존성을 `.venv`에 설치합니다.
+
+## 모델 학습
+
+`models/` 폴더에 학습된 모델(`best_concrete_rf_gb_model.pkl`)이 없다면 먼저 학습을 실행합니다.
+
+```bash
+uv run python train_model.py
+```
+
+## Gradio 앱 실행
+
+```bash
+uv run python main.py
+```
+
+실행 후 브라우저에서 `http://127.0.0.1:7860` 에 접속해 CSV 파일(`cement`, `blast_furnace_slag`, `fly_ash`, `water`, `superplasticizer`, `coarse_aggregate`, `fine_aggregate`, `age` 컬럼 포함, 예: `data/concrete_generalization_raw_10.csv`)을 업로드하면 예측된 압축강도가 표로 출력됩니다.
