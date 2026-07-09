@@ -13,6 +13,39 @@ Gradio 앱으로 CSV 업로드 → 예측 결과를 확인할 수 있는 프로�
 - Python **3.12** (버전 고정, `.python-version` 참고)
 - [uv](https://docs.astral.sh/uv/) 패키지 매니저
 
+## VS Code 설치
+
+### macOS
+
+- 공식 사이트에서 다운로드해 설치: https://code.visualstudio.com/
+- 또는 Homebrew 사용:
+
+```bash
+brew install --cask visual-studio-code
+```
+
+- 터미널에서 `code` 명령으로 열려면: VS Code 실행 → `Cmd+Shift+P` → `Shell Command: Install 'code' command in PATH` 선택
+
+### Windows
+
+- 공식 사이트에서 설치 프로그램(User Installer) 다운로드 후 실행: https://code.visualstudio.com/
+- 또는 winget 사용 (PowerShell):
+
+```powershell
+winget install -e --id Microsoft.VisualStudioCode
+```
+
+- 설치 마법사에서 **"Add to PATH"**, **"Add 'Open with Code' action"** 옵션을 체크하면 편리합니다.
+
+### 추천 확장 (macOS / Windows 공통)
+
+VS Code 실행 후 확장(Extensions) 탭에서 아래 항목을 설치합니다.
+
+- **Python** (`ms-python.python`) : 파이썬 실행/디버깅, `.venv` 인터프리터 인식
+- **Jupyter** (`ms-toolsai.jupyter`) : `concrete_regression_rf_gb_tuning_only.ipynb` 노트북 실행
+
+VS Code에서 프로젝트 폴더를 연 뒤 `Ctrl+Shift+P`(macOS: `Cmd+Shift+P`) → `Python: Select Interpreter` 에서 `.venv` 안의 Python 3.12 인터프리터를 선택하세요.
+
 ## 가상환경 설치 (uv)
 
 ### macOS
