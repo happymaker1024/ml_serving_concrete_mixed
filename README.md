@@ -24,6 +24,11 @@ Gradio 앱으로 CSV 업로드 → 예측 결과를 확인할 수 있는 프로�
 brew install --cask visual-studio-code
 ```
 
+- 작업 폴더 만들기
+```
+mkdir concrete_ml_app
+cd concrete_ml_app
+```
 - 터미널에서 `code` 명령으로 열려면: VS Code 실행 → `Cmd+Shift+P` → `Shell Command: Install 'code' command in PATH` 선택
 
 ### Windows
@@ -50,21 +55,29 @@ VS Code에서 프로젝트 폴더를 연 뒤 `Ctrl+Shift+P`(macOS: `Cmd+Shift+P`
 
 ### macOS
 
-```bash
 # 1. uv 설치 (이미 설치되어 있다면 생략)
+
+```bash
 curl -LsSf https://astral.sh/uv/install.sh | sh
-
-# 2. 프로젝트 폴더로 이동
-cd concrete_ml_modules
-
-# 3. Python 3.12 설치 및 버전 고정
+```
+# 2. Python 3.12 설치 및 버전 고정
+```
 uv python install 3.12
 uv python pin 3.12
+```
+
+# 3. 가상환경 초기화
+```
+uv init
+```
 
 # 4. 가상환경 생성 및 의존성 설치 (scikit-learn, pandas, numpy, gradio)
-uv sync
+```
+uv add scikit-learn pandas numpy gradio
+```
 
 # 5. 가상환경 활성화 (선택 사항, uv run 사용 시 불필요)
+```
 source .venv/bin/activate
 ```
 
@@ -72,23 +85,51 @@ source .venv/bin/activate
 
 ```powershell
 # 1. uv 설치 (이미 설치되어 있다면 생략)
+```
 irm https://astral.sh/uv/install.ps1 | iex
+```
 
-# 2. 프로젝트 폴더로 이동
-cd concrete_ml_modules
-
-# 3. Python 3.12 설치 및 버전 고정
+# 2. Python 3.12 설치 및 버전 고정
+```
 uv python install 3.12
 uv python pin 3.12
+```
 
-# 4. 가상환경 생성 및 의존성 설치 (scikit-learn, pandas, numpy, gradio)
-uv sync
+# 3. uv 초기화
+```
+uv add
+```
+
+# 4. 가상환경 생성 및 의존성 설치 
+```
+uv add scikit-learn pandas numpy gradio
+```
 
 # 5. 가상환경 활성화 (선택 사항, uv run 사용 시 불필요)
+```
 .venv\Scripts\Activate.ps1
 ```
 
 `uv sync`는 `pyproject.toml` / `uv.lock`에 정의된 `scikit-learn`, `pandas`, `numpy`, `gradio` 등 모든 의존성을 `.venv`에 설치합니다.
+
+## Jupyter 노트북에 가상환경 연결
+
+`concrete_regression_rf_gb_tuning_only.ipynb` 노트북을 실행하려면 `.venv` 가상환경을 Jupyter 커널로 연결해야 합니다. (macOS / Windows 공통)
+
+1. `ipykernel`을 가상환경에 추가합니다.
+
+```bash
+uv add --dev ipykernel
+```
+
+2. VS Code에서 `.ipynb` 파일을 열고 우측 상단 **"커널 선택(Select Kernel)"** 클릭 → `Python Environments` → `.venv (Python 3.12)` 를 선택합니다.
+   - 목록에 안 보이면 `Ctrl+Shift+P`(macOS: `Cmd+Shift+P`) → `Python: Select Interpreter` 로 먼저 `.venv` 인터프리터를 선택한 뒤 다시 시도하세요.
+
+3. (선택) 터미널에서 커널을 수동으로 등록하려면:
+
+```bash
+uv run python -m ipykernel install --user --name=.venv
+```
 
 ## 모델 학습
 
