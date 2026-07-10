@@ -8,14 +8,14 @@ Gradio 앱으로 CSV 업로드 → 예측 결과를 확인할 수 있는 프로�
 - `ml_predict.py` : 파생변수 생성 및 예측 로직 모듈
 - `main.py` : Gradio 앱 (CSV 업로드 → 예측 결과 표시)
 
-## 요구 사항
+# 요구 사항
 
 - Python **3.12** (버전 고정, `.python-version` 참고)
 - [uv](https://docs.astral.sh/uv/) 패키지 매니저
 
-## VS Code 설치
+# 1. VS Code 설치
 
-### macOS
+## 1-1) macOS
 
 - 공식 사이트에서 다운로드해 설치: https://code.visualstudio.com/
 - 또는 Homebrew 사용:
@@ -32,7 +32,7 @@ cd concrete_ml_app
 ```
 - 터미널에서 `code` 명령으로 열려면: VS Code 실행 → `Cmd+Shift+P` → `Shell Command: Install 'code' command in PATH` 선택
 
-### Windows
+## 1-1) Windows
 
 - 공식 사이트에서 설치 프로그램(User Installer) 다운로드 후 실행: https://code.visualstudio.com/
 - 또는 winget 사용 (PowerShell):
@@ -43,7 +43,7 @@ winget install -e --id Microsoft.VisualStudioCode
 
 - 설치 마법사에서 **"Add to PATH"**, **"Add 'Open with Code' action"** 옵션을 체크하면 편리합니다.
 
-### 추천 확장 (macOS / Windows 공통)
+## 1-2) 추천 확장 (macOS / Windows 공통)
 
 VS Code 실행 후 확장(Extensions) 탭에서 아래 항목을 설치합니다.
 
@@ -52,16 +52,16 @@ VS Code 실행 후 확장(Extensions) 탭에서 아래 항목을 설치합니다
 
 VS Code에서 프로젝트 폴더를 연 뒤 `Ctrl+Shift+P`(macOS: `Cmd+Shift+P`) → `Python: Select Interpreter` 에서 `.venv` 안의 Python 3.12 인터프리터를 선택하세요.
 
-## 가상환경 설치 (uv)
+# 2. 가상환경 설치 (uv)
 
-### macOS
+## 2-1 macOS에서 할 경우
 
-#### 1. uv 설치 (이미 설치되어 있다면 생략)
+### 1) uv 설치 (이미 설치되어 있다면 생략)
 
 ```bash
 curl -LsSf https://astral.sh/uv/install.sh | sh
 ```
-#### 2. Python 3.12 설치 및 버전 고정
+### 2) Python 3.12 설치 및 버전 고정
 이 작업을 할 때는 현재 작업 폴더(concrete_ml_app)로 이동을 했는지 꼭 확인한다.
 현재 작업 폴더가 `concrete_ml_app`가 아니라면 
 ```
@@ -73,53 +73,53 @@ uv python install 3.12
 uv python pin 3.12
 ```
 
-#### 3. 가상환경 초기화
+### 3) 가상환경 초기화
 ```bash
 uv init
 ```
 
-#### 4. 가상환경 생성 및 의존성 설치 (scikit-learn, pandas, numpy, gradio)
+### 4) 가상환경 생성 및 의존성 설치 (scikit-learn, pandas, numpy, gradio)
 ```bash
 uv add scikit-learn pandas numpy gradio
 ```
 
-#### 5. 가상환경 활성화 (선택 사항, uv run 사용 시 불필요)
+### 5) 가상환경 활성화 (선택 사항, uv run 사용 시 불필요)
 ```bash
 source .venv/bin/activate
 ```
 
-### Windows (PowerShell)
+## 2-1 Windows (PowerShell)에서 할 경우
 
 
-#### 1. uv 설치 (이미 설치되어 있다면 생략)
+### 1) uv 설치 (이미 설치되어 있다면 생략)
 ```powershell
 irm https://astral.sh/uv/install.ps1 | iex
 ```
 
-#### 2. Python 3.12 설치 및 버전 고정
+### 2) Python 3.12 설치 및 버전 고정
 ```powershell
 uv python install 3.12
 uv python pin 3.12
 ```
 
-#### 3. uv 초기화
+### 3) uv 초기화
 ```powershell
 uv add
 ```
 
-#### 4. 가상환경 생성 및 의존성 설치 
+### 4) 가상환경 생성 및 의존성 설치 
 ```powershell
 uv add scikit-learn pandas numpy gradio
 ```
 
-#### 5. 가상환경 활성화 (선택 사항, uv run 사용 시 불필요)
+### 5) 가상환경 활성화 (선택 사항, uv run 사용 시 불필요)
 ```powershell
 .venv\Scripts\Activate.ps1
 ```
 
 `uv sync`는 `pyproject.toml` / `uv.lock`에 정의된 `scikit-learn`, `pandas`, `numpy`, `gradio` 등 모든 의존성을 `.venv`에 설치합니다.
 
-## Jupyter 노트북에 가상환경 연결(mac, windows 동일함)
+# 3. Jupyter 노트북에 가상환경 연결(mac, windows 동일함)
 
 `concrete_regression_rf_gb_tuning_only.ipynb` 노트북을 실행하려면 `.venv` 가상환경을 Jupyter 커널로 연결해야 합니다. (macOS / Windows 공통)
 
@@ -138,7 +138,7 @@ uv add --dev ipykernel
 uv run python -m ipykernel install --user --name=.venv
 ```
 
-## 모델 학습
+# 4. 모델 학습
 
 `models/` 폴더에 학습된 모델(`best_concrete_rf_gb_model.pkl`)이 없다면 먼저 학습을 실행합니다.
 
@@ -146,7 +146,7 @@ uv run python -m ipykernel install --user --name=.venv
 uv run python train_model.py
 ```
 
-## Gradio 앱 실행
+# 5. Gradio 앱 실행
 
 ```bash
 uv run python main.py
