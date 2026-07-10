@@ -143,8 +143,7 @@ uv run python -m ipykernel install --user --name=.venv
 `models/` 폴더에 학습된 모델(`best_concrete_rf_gb_model.pkl`)이 없다면 먼저 학습을 실행합니다.
 
 - 쥬피터 노트북을 열어서 가상환경을 선택하고,
-  <img width="2198" height="292" alt="image" src="https://github.com/user-attachments/assets/866aefc9-d08c-4b0c-bdd4-2591236b75b6" />
-
+  <img width="2198" height="292" alt="image" src="https://github.com/user-attachments/assets/db72934c-b6f3-4320-a84f-7a2e82343199" />
 - run all을 실행한다.
 - [참고] 아래 코드가 학습된 모델을 저장하는 코드이다. 아래 파일에 포함되어 있음 
   concrete_regression_rf_gb_tuning_only.ipynb
