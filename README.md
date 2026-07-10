@@ -169,4 +169,6 @@ print("모델 저장 완료:", model_path)
 uv run python main.py
 ```
 
-실행 후 브라우저에서 `http://127.0.0.1:7860` 에 접속해 CSV 파일(`cement`, `blast_furnace_slag`, `fly_ash`, `water`, `superplasticizer`, `coarse_aggregate`, `fine_aggregate`, `age` 컬럼 포함, 예: `data/concrete_generalization_raw_10.csv`)을 업로드하면 예측된 압축강도가 표로 출력됩니다.
+- 실행 후 브라우저에서 `http://127.0.0.1:7860` 에 접속해
+- CSV 파일(`cement`, `blast_furnace_slag`, `fly_ash`, `water`, `superplasticizer`, `coarse_aggregate`, `fine_aggregate`, `age` 컬럼 포함,
+- 예: `data/concrete_generalization_raw_10.csv`)을 업로드하면 예측된 압축강도가 표로 출력됩니다.
