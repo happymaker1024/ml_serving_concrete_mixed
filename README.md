@@ -78,7 +78,7 @@ uv python pin 3.12
 uv init
 ```
 
-### 4) 가상환경 생성 및 의존성 설치 (scikit-learn, pandas, numpy, gradio)
+### 4) 가상환경 생성 및 의존성 설치 (scikit-learn, pandas, numpy, gradio, matplotlib)
 ```bash
 uv add scikit-learn pandas numpy gradio matplotlib
 ```
@@ -117,7 +117,7 @@ uv add scikit-learn pandas numpy gradio matplotlib
 .venv\Scripts\Activate.ps1
 ```
 
-`uv sync`는 `pyproject.toml` / `uv.lock`에 정의된 `scikit-learn`, `pandas`, `numpy`, `gradio` 등 모든 의존성을 `.venv`에 설치합니다.
+`uv sync`는 `pyproject.toml` / `uv.lock`에 정의된 `scikit-learn`, `pandas`, `numpy`, `gradio`, `matplotlib` 등 모든 의존성을 `.venv`에 설치합니다.
 
 # 3. Jupyter 노트북에 가상환경 연결(mac, windows 동일함)
 
