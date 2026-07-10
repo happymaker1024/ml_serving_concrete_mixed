@@ -145,6 +145,8 @@ uv run python -m ipykernel install --user --name=.venv
 - 쥬피터 노트북을 열어서 가상환경을 선택하고,
   <img width="2198" height="292" alt="image" src="https://github.com/user-attachments/assets/db72934c-b6f3-4320-a84f-7a2e82343199" />
 - run all을 실행한다.
+  <img width="2210" height="312" alt="image" src="https://github.com/user-attachments/assets/5d45c113-a060-4932-8135-98a703f9c20a" />
+
 - [참고] 아래 코드가 학습된 모델을 저장하는 코드이다. 아래 파일에 포함되어 있음 
   concrete_regression_rf_gb_tuning_only.ipynb
   
