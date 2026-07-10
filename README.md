@@ -61,58 +61,58 @@ VS Code에서 프로젝트 폴더를 연 뒤 `Ctrl+Shift+P`(macOS: `Cmd+Shift+P`
 curl -LsSf https://astral.sh/uv/install.sh | sh
 ```
 # 2. Python 3.12 설치 및 버전 고정
-```
+```bash
 uv python install 3.12
 uv python pin 3.12
 ```
 
 # 3. 가상환경 초기화
-```
+```bash
 uv init
 ```
 
 # 4. 가상환경 생성 및 의존성 설치 (scikit-learn, pandas, numpy, gradio)
-```
+```bash
 uv add scikit-learn pandas numpy gradio
 ```
 
 # 5. 가상환경 활성화 (선택 사항, uv run 사용 시 불필요)
-```
+```bash
 source .venv/bin/activate
 ```
 
 ### Windows (PowerShell)
 
-```powershell
+
 # 1. uv 설치 (이미 설치되어 있다면 생략)
-```
+```powershell
 irm https://astral.sh/uv/install.ps1 | iex
 ```
 
 # 2. Python 3.12 설치 및 버전 고정
-```
+```powershell
 uv python install 3.12
 uv python pin 3.12
 ```
 
 # 3. uv 초기화
-```
+```powershell
 uv add
 ```
 
 # 4. 가상환경 생성 및 의존성 설치 
-```
+```powershell
 uv add scikit-learn pandas numpy gradio
 ```
 
 # 5. 가상환경 활성화 (선택 사항, uv run 사용 시 불필요)
-```
+```powershell
 .venv\Scripts\Activate.ps1
 ```
 
 `uv sync`는 `pyproject.toml` / `uv.lock`에 정의된 `scikit-learn`, `pandas`, `numpy`, `gradio` 등 모든 의존성을 `.venv`에 설치합니다.
 
-## Jupyter 노트북에 가상환경 연결
+## Jupyter 노트북에 가상환경 연결(mac, windows 동일함)
 
 `concrete_regression_rf_gb_tuning_only.ipynb` 노트북을 실행하려면 `.venv` 가상환경을 Jupyter 커널로 연결해야 합니다. (macOS / Windows 공통)
 
