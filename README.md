@@ -109,7 +109,7 @@ uv add
 
 ### 4) 가상환경 생성 및 의존성 설치 
 ```powershell
-uv add scikit-learn pandas numpy gradio
+uv add scikit-learn pandas numpy gradio matplotlib
 ```
 
 ### 5) 가상환경 활성화 (선택 사항, uv run 사용 시 불필요)
