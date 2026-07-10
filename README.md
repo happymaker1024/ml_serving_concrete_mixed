@@ -147,8 +147,8 @@ uv run python -m ipykernel install --user --name=.venv
 - run all을 실행한다.
   <img width="2210" height="312" alt="image" src="https://github.com/user-attachments/assets/5d45c113-a060-4932-8135-98a703f9c20a" />
 
-- [참고] 아래 코드가 학습된 모델을 저장하는 코드이다. 아래 파일에 포함되어 있음 
-  concrete_regression_rf_gb_tuning_only.ipynb
+- [참고] 아래 코드가 학습된 모델을 저장하는 코드이다. 아래 파일에 포함되어 있음   
+  - concrete_regression_rf_gb_tuning_only.ipynb
   
 ```python
 # models/ 폴더가 없으면 생성
