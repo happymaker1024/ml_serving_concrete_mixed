@@ -142,8 +142,19 @@ uv run python -m ipykernel install --user --name=.venv
 
 `models/` 폴더에 학습된 모델(`best_concrete_rf_gb_model.pkl`)이 없다면 먼저 학습을 실행합니다.
 
-```bash
-uv run python train_model.py
+- 쥬피터 노트북을 열어서 가상환경을 선택하고, run all을 실행한다.
+- [참고] 아래 코드가 학습된 모델을 저장하는 코드이다.
+```python
+# models/ 폴더가 없으면 생성
+model_dir = Path("models")
+model_dir.mkdir(exist_ok=True)
+
+# 최종 선택된 모델(파이프라인 전체)을 pickle 파일로 저장
+# -> ml_predict.py의 load_model()이 이 파일을 그대로 불러와 예측에 사용한다.
+model_path = model_dir / "best_concrete_rf_gb_model.pkl"
+joblib.dump(best_model, model_path)
+
+print("모델 저장 완료:", model_path)
 ```
 
 # 5. Gradio 앱 실행
