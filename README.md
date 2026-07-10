@@ -20,11 +20,12 @@ Gradio 앱으로 CSV 업로드 → 예측 결과를 확인할 수 있는 프로�
 - 공식 사이트에서 다운로드해 설치: https://code.visualstudio.com/
 - 또는 Homebrew 사용:
 
+설치 후에 터미널을 종료하고 다시 연다.(현재 터미널에는 path가 적용이 안될 수 있음)
 ```bash
 brew install --cask visual-studio-code
 ```
 
-- 작업 폴더 만들기
+- 작업 폴더 만들과 폴더 위치 변경하기
 ```
 mkdir concrete_ml_app
 cd concrete_ml_app
@@ -61,6 +62,12 @@ VS Code에서 프로젝트 폴더를 연 뒤 `Ctrl+Shift+P`(macOS: `Cmd+Shift+P`
 curl -LsSf https://astral.sh/uv/install.sh | sh
 ```
 #### 2. Python 3.12 설치 및 버전 고정
+이 작업을 할 때는 현재 작업 폴더(concrete_ml_app)로 이동을 했는지 꼭 확인한다.
+현재 작업 폴더가 `concrete_ml_app`가 아니라면 
+```
+cd concrete_ml_app
+```
+파이썬 3.12를 설치하고, 해당 버전으로 고정한다.
 ```bash
 uv python install 3.12
 uv python pin 3.12
